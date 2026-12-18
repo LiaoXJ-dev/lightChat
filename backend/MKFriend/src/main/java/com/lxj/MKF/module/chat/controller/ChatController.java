@@ -122,4 +122,11 @@ public class ChatController {
         return Result.success(session);
     }
 
+    // test
+    @GetMapping("/tes")
+    public Result test(){
+        return Result.success();
+    }
+
+
 }
