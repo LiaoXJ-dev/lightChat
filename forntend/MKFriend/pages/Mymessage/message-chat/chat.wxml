@@ -1,0 +1,102 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="back" bindtap="goBack">←</view>
+    <view class="title">{{chatSession.username}}(离线)</view>
+    <view class="empty"></view>
+  </view>
+
+  <!-- 消息区域 -->
+  <scroll-view class="msg-scroll" scroll-y scroll-into-view="{{toView}}" scroll-with-animation>
+    <view class="time-tip">21:38</view>
+
+    <block wx:for="{{msgList}}" wx:key="id">
+      <!-- 对方消息（左） -->
+      <view class="msg-item left" wx:if="{{item.senderId !== userInfo.id}}">
+        <image class="avatar" src="{{chatSession.avatar}}"></image>
+
+        <!-- 图片消息 -->
+        <view class="bubble left-bubble img-bubble" wx:if="{{item.msgType === 2}}">
+          <image
+            class="msg-img"
+            src="{{item.content}}"
+            mode="widthFix"
+            data-url="{{item.content}}"  
+            bindtap="previewImage"  
+          />
+          <!-- <text>{{item.content}}</text> -->
+        </view>
+
+        <!-- 文本消息 -->
+        <view class="bubble left-bubble" wx:else>{{item.content}}</view>
+      </view>
+
+      <!-- 我的消息（右） -->
+      <view class="msg-item right" wx:else>
+        <!-- 图片消息 -->
+        <view class="bubble right-bubble img-bubble" wx:if="{{item.msgType === 2}}">
+          <image
+            class="msg-img"
+            src="{{item.content}}"
+            data-url="{{item.content}}"
+            mode="widthFix"
+            bindtap="previewImage"
+          />
+        </view>
+
+        <!-- 文本消息 -->
+        <view class="bubble right-bubble" wx:else>{{item.content}}</view>
+
+        <image class="avatar" src="{{userInfo.image}}"></image>
+      </view>
+    </block>
+
+    <view id="msg-bottom"></view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view class="input-bar">
+    <!-- 功能选择面板 -->
+    <view class="func-panel" wx:if="{{showPanel}}">
+      <view class="func-grid">
+        <view
+          class="func-item"
+          wx:for="{{funcTools}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onFuncTap"
+        >
+          <view class="func-icon">
+            <text class="func-icon-text">{{item.icon}}</text>
+          </view>
+          <text class="func-label">{{item.name}}</text>
+        </view>
+      </view>
+
+      <!-- 图片上传组件（备用入口，独立放在网格下方） -->
+      <!-- <view class="upload-wrap">
+        <upload-image
+          value="{{avatarUrl}}"
+          placeholder="上传图片"
+          upload-url="{{uploadUrl}}"
+          name="file"
+          bind:success="onUploadSuccess"
+          bind:remove="onUploadRemove"
+        />
+      </view> -->
+    </view>
+
+    <view class="input-wrap">
+      <input
+        class="input"
+        placeholder="输入消息"
+        value="{{inputText}}"
+        bindinput="onInput"
+        bindconfirm="onSendConfirm"
+        confirm-type="send"
+        bindfocus="onInputFocus"
+      />
+      <text class="function {{showPanel ? 'function-open' : ''}}" bindtap="togglePanel">+</text>
+    </view>
+  </view>
+</view>

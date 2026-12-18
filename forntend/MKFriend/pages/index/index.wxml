@@ -1,0 +1,242 @@
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar">
+    <view class="search-left">
+      <view class="logo"></view>
+
+      <view class="search-input" bindtap="goSearch">
+        <text class="search-icon">🔍</text>
+        <text class="search-placeholder" bindtap="goSearch">搜索帖子/用户/圈子</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab 栏 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{activeTab === 'follow' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-type="follow"
+    >
+      <view class="tab-text">关注</view>
+    </view>
+
+    <view
+      class="tab-item {{activeTab === 'circle' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-type="circle"
+    >
+      <view class="tab-text">圈子</view>
+    </view>
+
+    <view
+      class="tab-item {{activeTab === 'new' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-type="new"
+    >
+      <view class="tab-text">最新</view>
+    </view>
+  </view>
+
+  <!-- 左右滑动区域 -->
+  <swiper
+    class="swiper-box"
+    current="{{swiperCurrent}}"
+    bindchange="onSwiperChange"
+    duration="300"
+  >
+    <!-- 关注 -->
+    <swiper-item>
+      <scroll-view scroll-y class="swiper-scroll">
+        <view wx:if="{{isNull}}" class="empty-box">
+          <view class="empty-icon">📭</view>
+          <view class="empty-title">暂时还没有人发帖子</view>
+          <view class="empty-desc">快来发布第一条帖子，分享你的生活吧</view>
+          <button class="empty-btn" bindtap="goPublish">去发布</button>
+        </view>
+
+        <view class="waterfall">
+          <view class="waterfall-col">
+            <view
+              class="post-item"
+              wx:for="{{postList}}"
+              wx:key="id"
+              wx:if="{{index % 2 === 0}}"
+            >
+              <image
+                class="post-img"
+                bindtap="godetail"
+                data-id="{{item.id}}"
+                src="{{item.media[0]}}"
+                mode="aspectFill"
+              ></image>
+
+              <view class="post-content">
+                <view class="post-title">{{item.title}}</view>
+                <view class="post-meta">
+                  <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+                  <text class="nickname">{{item.username}}</text>
+                </view>
+              </view>
+
+              <view class="like" bindtap="tapLike" data-id="{{item.id}}">
+                <text
+                  class="like-icon"
+                  bindtap="aboutLike"
+                  data-id="{{item.id}}"
+                >{{item.liked ? '❤️' : '🤍'}}</text>
+                <text class="like-num">{{item.likeCount}}</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="waterfall-col">
+            <view
+              class="post-item"
+              wx:for="{{postList}}"
+              wx:key="id"
+              wx:if="{{index % 2 === 1}}"
+            >
+              <image
+                class="post-img"
+                bindtap="godetail"
+                data-id="{{item.id}}"
+                src="{{item.media[0]}}"
+                mode="aspectFill"
+              ></image>
+
+              <view class="post-content">
+                <view class="post-title">{{item.title}}</view>
+                <view class="post-meta">
+                  <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+                  <text class="nickname">{{item.username}}</text>
+                </view>
+              </view>
+
+              <view class="like" bindtap="tapLike" data-id="{{item.id}}">
+                <text
+                  class="like-icon"
+                  bindtap="aboutLike"
+                  data-id="{{item.id}}"
+                >{{item.liked ? '❤️' : '🤍'}}</text>
+                <text class="like-num">{{item.likeCount}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </swiper-item>
+
+    <!-- 圈子 -->
+    <swiper-item>
+      <scroll-view scroll-y class="swiper-scroll">
+        <!-- 这里放圈子页面内容，暂时先复用列表 -->
+        <view class="waterfall">
+          <view class="waterfall-col">
+            <view
+              class="post-item"
+              wx:for="{{circleList}}"
+              wx:key="id"
+              wx:if="{{index % 2 === 0}}"
+            >
+              <image
+                class="post-img"
+                bindtap="godetail"
+                data-id="{{item.id}}"
+                src="{{item.media[0]}}"
+                mode="aspectFill"
+              ></image>
+              <view class="post-content">
+                <view class="post-title">{{item.title}}</view>
+                <view class="post-meta">
+                  <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+                  <text class="nickname">{{item.username}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="waterfall-col">
+            <view
+              class="post-item"
+              wx:for="{{circleList}}"
+              wx:key="id"
+              wx:if="{{index % 2 === 1}}"
+            >
+              <image
+                class="post-img"
+                bindtap="godetail"
+                data-id="{{item.id}}"
+                src="{{item.media[0]}}"
+                mode="aspectFill"
+              ></image>
+              <view class="post-content">
+                <view class="post-title">{{item.title}}</view>
+                <view class="post-meta">
+                  <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+                  <text class="nickname">{{item.username}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </swiper-item>
+
+    <!-- 最新 -->
+    <swiper-item>
+      <scroll-view scroll-y class="swiper-scroll">
+        <!-- 这里放最新页面内容，暂时先复用列表 -->
+        <view class="waterfall">
+          <view class="waterfall-col">
+            <view
+              class="post-item"
+              wx:for="{{newList}}"
+              wx:key="id"
+              wx:if="{{index % 2 === 0}}"
+            >
+              <image
+                class="post-img"
+                bindtap="godetail"
+                data-id="{{item.id}}"
+                src="{{item.media[0]}}"
+                mode="aspectFill"
+              ></image>
+              <view class="post-content">
+                <view class="post-title">{{item.title}}</view>
+                <view class="post-meta">
+                  <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+                  <text class="nickname">{{item.username}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="waterfall-col">
+            <view
+              class="post-item"
+              wx:for="{{newList}}"
+              wx:key="id"
+              wx:if="{{index % 2 === 1}}"
+            >
+              <image
+                class="post-img"
+                bindtap="godetail"
+                data-id="{{item.id}}"
+                src="{{item.media[0]}}"
+                mode="aspectFill"
+              ></image>
+              <view class="post-content">
+                <view class="post-title">{{item.title}}</view>
+                <view class="post-meta">
+                  <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+                  <text class="nickname">{{item.username}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+</view>

@@ -1,0 +1,37 @@
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  border-top: 1rpx solid #eee;
+  z-index: 999;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tab-text {
+  font-size: 26rpx;
+  color: #000;
+}
+.tab-text.active {
+  color: #07c160;
+}
+.add-btn {
+  width: 90rpx;
+  height: 90rpx;
+  background: #07c160;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  transform: translateY(-20rpx);
+}   

@@ -1,0 +1,99 @@
+<view class="wrap">
+  <view class="tap">
+    <text decode="true">&lt;</text>
+    <view class="text">发布</view>
+  </view>
+
+  <!-- 提醒条 -->
+  <view class="tip">
+    <view class="tip-tag">提醒</view>
+    <view class="tip-text">请遵守平台的《社区规范协议》,文明发帖</view>
+  </view>
+
+  <!-- 标题 -->
+  <view class="form-item">
+    <view class="title-row">
+      <text class="name">标题</text>
+      <text class="num">{{titleLen}}/30</text>
+    </view>
+    <input
+      class="input"
+      placeholder="起个标题叭~"
+      bindinput="onTitleInput"
+      maxlength="30"
+      value="{{title}}"
+      focus="{{titleFocus}}"
+    />
+  </view>
+
+  <!-- 内容 -->
+  <view class="form-item">
+    <view class="title-row">
+      <text class="name">内容</text>
+      <text class="num">{{contentLen}}/1000</text>
+    </view>
+    <textarea
+      class="textarea"
+      placeholder="说些什么叭..."
+      bindinput="onContentInput"
+      maxlength="1000"
+      value="{{content}}"
+    >
+    </textarea>
+  </view>
+
+  <!-- 图片上传 -->
+  <view class="upload-area">
+    <view
+      class="img-box"
+      wx:for="{{imgList}}"
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="previewImg"
+    >
+      <image src="{{item}}" mode="aspectFill"></image>
+      <view class="close" bindtap="delImg" data-index="{{index}}">×</view>
+    </view>
+
+    <view class="add-box" wx:if="{{imgList.length < 9}}" bindtap="chooseImage">
+      <view class="plus">+</view>
+      <view class="add-desc">上传图片</view>
+    </view>
+  </view>
+
+  <!-- 选择圈子 -->
+  <view class="row-item" bindtap="showCirclePopup">
+    <view class="circle-radio"></view>
+    <text class="row-text">{{circleName || '选择圈子'}}</text>
+    <text class="arrow">></text>
+  </view>
+
+  <!-- 所在位置 -->
+  <view class="row-item" bindtap="chooseLocation">
+    <view class="location-icon">📍</view>
+    <text class="row-text">{{locationName || '所在位置'}}</text>
+    <text class="arrow">></text>
+  </view>
+
+  <!-- 底部发布按钮 -->
+  <view class="fixed-bottom">
+    <button class="btn-publish" bindtap="submit">发布</button>
+  </view>
+
+  <!-- 圈子弹窗 -->
+  <view class="mask" wx:if="{{showCircle}}" bindtap="hideCirclePopup">
+    <view class="popup" catchtap="">
+      <view class="pop-title">选择圈子</view>
+      <view
+        class="pop-item"
+        wx:for="{{circleList}}"
+        wx:key="id"
+        bindtap="selectCircle"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+      >
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+</view>

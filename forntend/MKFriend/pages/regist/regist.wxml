@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="register-card">
+    <!-- 返回按钮 -->
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+
+    <view class="card-title">注册</view>
+
+    <!-- 头像上传区域：使用封装好的组件 -->
+    <view class="avatar-wrap">
+      <upload-image
+        value="{{avatarPath}}"
+        placeholder="上传头像"
+        upload-url="http://localhost:8080/upload/upload"
+        name="file"
+        bind:success="onAvatarSuccess"
+        bind:remove="onAvatarRemove"
+      />
+    </view>
+
+    <view class="form-item">
+      <input
+        placeholder="请输入昵称"
+        value="{{form.nickname}}"
+        bindinput="onInput"
+        data-key="nickname"
+      />
+    </view>
+
+    <view class="form-item">
+      <input
+        placeholder="请输入手机号"
+        value="{{form.phone}}"
+        bindinput="onInput"
+        data-key="phone"
+        type="number"
+      />
+    </view>
+
+    <view class="form-item">
+      <input
+        placeholder="请设置密码"
+        value="{{form.password}}"
+        bindinput="onInput"
+        data-key="password"
+        password
+      />
+    </view>
+
+    <view class="form-item">
+      <input
+        placeholder="请确认密码"
+        value="{{form.confirmPwd}}"
+        bindinput="onInput"
+        data-key="confirmPwd"
+        password
+      />
+    </view>
+
+    <button class="submit-btn" bindtap="onRegister">注册</button>
+
+    <view class="row">
+      <view class="tip" bindtap="goLogin">已有账号？去登录</view>
+    </view>
+  </view>
+</view>

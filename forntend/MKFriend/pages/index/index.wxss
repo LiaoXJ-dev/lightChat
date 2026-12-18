@@ -1,0 +1,200 @@
+page {
+  background-color: #f5f5f5;
+  padding: 0;
+  margin: 0;
+  background-color: #ffffff;
+}
+
+.container {
+  padding: 0;
+  width: 100vw;
+  height: 100%;
+  padding-top: 5vh;
+  padding-bottom: 140rpx; 
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+/* 顶部搜索栏 */
+.search-bar {
+  background: #fff;
+  padding: 16rpx 24rpx;
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.logo {
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #333;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  background: #f4f4f4;
+  border-radius: 40rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+  color: #999;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  margin-right: 12rpx;
+  font-size: 28rpx;
+}
+
+.vip-btn {
+  background: #ffe74d;
+  color: #333;
+  font-size: 24rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  margin-left: 16rpx;
+  white-space: nowrap;
+}
+
+/* Tab 栏 */
+.tab-bar {
+  display: flex;
+  font-size: 5px;
+  background: #ffffff;
+  width: 100vw;
+  border-radius: 10rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+}
+
+.tab-text {
+  display: inline-block;
+  font-size: 32rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab-item.active .tab-text {
+  color: #000;
+  font-weight: bold;
+}
+
+.tab-item.active .tab-text::after {
+  content: "";
+  width: 100%;
+  height: 6rpx;
+  background: #000;
+  border-radius: 3rpx;
+  position: absolute;
+  bottom: -24rpx;
+  left: 0;
+}
+
+/* 瀑布流：左右两列，按顺序一行两个 */
+.waterfall {
+  width: 100vw;
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.waterfall-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-item {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.post-img {
+  width: 100%;
+  display: block;
+}
+
+.post-content {
+  padding: 12rpx;
+}
+
+.post-title {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+.nickname {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 点赞按钮，右下角 */
+.like {
+  position: absolute;
+  right: 12rpx;
+  bottom: 12rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 40rpx;
+  padding: 6rpx 14rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.like-icon {
+  color: #ff4d4f;
+  font-size: 26rpx;
+  margin-right: 6rpx;
+}
+
+.like-num {
+  font-size: 24rpx;
+  color: #333;
+}
+
+.swiper-box {
+  width: 100vw;
+  height: calc(100vh - 180rpx);
+}
+
+.swiper-scroll {
+  height: 100%;
+  box-sizing: border-box;
+}

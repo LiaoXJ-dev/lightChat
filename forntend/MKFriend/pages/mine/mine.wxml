@@ -1,0 +1,171 @@
+<view class="container">
+  <!-- 头部渐变区域 -->
+  <view class="header">
+    <!-- 状态栏占位：必须放在 header 内 -->
+    <view style="height: {{statusBarHeight}}px;"></view>
+
+    <!-- 标题栏：与微信胶囊按钮对齐 -->
+    <view
+      class="header-top"
+      style="height: {{menuButtonHeight}}px; margin-top: {{menuButtonTop - statusBarHeight}}px;"
+    >
+      <view class="title">个人中心</view>
+      <view class="header-right">
+        <view class="icon-box">💬</view>
+        <view class="icon-box">⚙️</view>
+      </view>
+    </view>
+
+    <!-- 已登录 -->
+    <view class="user-row" wx:if="{{islogin}}" bindtap="goDetail">
+      <image
+        class="avatar"   
+        src="{{userInfo.image || '../staic/ttjlxj.jpg'}}"
+        mode="aspectFill"
+      ></image>
+
+      <view class="user-info">
+        <view class="nickname">
+          {{userInfo.username || '可爱的小夫'}}
+        </view>
+        <view class="desc">
+          {{userInfo.signature || '设置个性签名'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 未登录 -->
+    <view class="user-row" wx:else bindtap="lr">
+      <image
+        class="avatar"
+        src="../staic/ulogin.png"
+        mode="aspectFill"
+      ></image>
+
+      <view class="user-info">
+        <view class="nickname">未登录</view>
+        <view class="desc">登录/注册</view>
+      </view>
+    </view>
+
+    <view class="vip-bar">
+      <view class="vip-left">V 超级VIP用户</view>
+      <view class="vip-right">会员中心 ></view>
+    </view>
+  </view>
+
+  <!-- 我的账号 -->
+  <view class="block">
+    <view class="block-title">我的账号</view>
+    <view class="count-row">
+      <view class="count-item">
+        <view class="num">348</view>
+        <view class="label">粉丝</view>
+      </view>
+      <view class="count-item">
+        <view class="num">21</view>
+        <view class="label">关注</view>
+      </view>
+      <view class="count-item">
+        <view class="num">24</view>
+        <view class="label">帖子</view>
+      </view>
+      <view class="count-item">
+        <view class="num">429</view>
+        <view class="label">积分</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Banner -->
+  <view class="banner">
+    <view class="banner-text">" HarmonyOS NEXT "</view>
+    <view class="banner-sub">重磅发布</view>
+  </view>
+
+  <!-- 我的服务 -->
+  <view class="block">
+    <view class="block-title">我的服务</view>
+    <view class="grid">
+      <view class="grid-item" bindtap="onTap" data-text="我的话题">
+        <view class="circle-icon">#</view>
+        <view class="grid-text">我的话题</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="我的圈子">
+        <view class="circle-icon">◎</view>
+        <view class="grid-text">我的圈子</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="我的帖子">
+        <view class="circle-icon">📄</view>
+        <view class="grid-text">我的帖子</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="点赞帖子">
+        <view class="circle-icon">♥</view>
+        <view class="grid-text">点赞帖子</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="我的粉丝">
+        <view class="circle-icon">💗</view>
+        <view class="grid-text">我的粉丝</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="我的关注">
+        <view class="circle-icon">⟳</view>
+        <view class="grid-text">我的关注</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="账户充值">
+        <view class="circle-icon">¥</view>
+        <view class="grid-text">账户充值</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="我的账户">
+        <view class="circle-icon">📃</view>
+        <view class="grid-text">我的账户</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="积分签到">
+        <view class="circle-icon">☑</view>
+        <view class="grid-text">积分签到</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="我的积分">
+        <view class="circle-icon">🗄</view>
+        <view class="grid-text">我的积分</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="私信列表">
+        <view class="circle-icon">✉</view>
+        <view class="grid-text">私信列表</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="我的主页">
+        <view class="circle-icon">👤</view>
+        <view class="grid-text">我的主页</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="积分抽奖">
+        <view class="circle-icon">🎁</view>
+        <view class="grid-text">积分抽奖</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="举报反馈">
+        <view class="circle-icon">🚨</view>
+        <view class="grid-text">举报反馈</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="会员中心">
+        <view class="circle-icon">💎</view>
+        <view class="grid-text">会员中心</view>
+      </view>
+
+      <view class="grid-item" bindtap="onTap" data-text="系统设置">
+        <view class="circle-icon">⚙</view>
+        <view class="grid-text">系统设置</view>
+      </view>
+    </view>
+  </view>
+</view>

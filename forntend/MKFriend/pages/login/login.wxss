@@ -1,0 +1,68 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffddb0, #bcf6d8, #c7d8ff);
+  padding: 120rpx 30rpx 40rpx;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+.login-card {
+  background: #ffffff;
+  border-radius: 32rpx;
+  padding: 60rpx 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+  width: 80%;
+  /* 删掉固定 height:80%，由内容自动撑开 */
+  position: relative;
+}
+/* 返回按钮 */
+.back-btn {
+  position: absolute;
+  top: 30rpx;
+  left: 30rpx;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.back-icon {
+  font-size: 36rpx;
+  color: #666;
+}
+.card-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  margin-bottom: 50rpx;
+  color: #222;
+  /* 标题居中，和截图一致 */
+  text-align: center;
+}
+.form-item {
+  padding: 24rpx 10rpx;
+  border-bottom: 1rpx solid #e5e5e5;
+  margin-bottom: 10rpx;
+}
+.form-item input {
+  font-size: 30rpx;
+  color: #333;
+}
+.submit-btn {
+  margin-top: 50rpx;
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 16rpx;
+  font-size: 34rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 16rpx rgba(7, 193, 96, 0.25);
+}
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 30rpx;
+  margin-top: 40rpx;
+}
+.tip {
+  font-size: 28rpx;
+  color: #07c160;
+}

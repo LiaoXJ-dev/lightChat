@@ -1,0 +1,131 @@
+<view class="page">
+  <!-- 顶部个人信息区域 -->
+  <view class="header">
+    <view class="nav-bar">
+      <view class="back-btn" bindtap="goBack">‹</view>
+      <view class="capsule"></view>
+    </view>
+
+    <view class="user-box">
+      <image
+        class="avatar"
+        src="{{userInfo.image || defaultAvatar}}"
+        mode="aspectFill"
+      />
+
+      <view class="user-info">
+        <view class="nickname">{{userInfo.username || '未登录'}}</view>
+        <view class="signature">
+          {{userInfo.signature || '这个人很懒，没留下什么'}}
+        </view>
+      </view>
+
+      <button class="edit-btn" bindtap="editProfile">编辑资料</button>
+    </view>
+
+    <!-- 统计数据 -->
+    <view class="stats">
+      <view class="stat-item">
+        <view class="stat-num">{{userInfo.postCount || 0}}</view>
+        <view class="stat-label">帖子</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">{{userInfo.followCount || 0}}</view>
+        <view class="stat-label">关注</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">{{userInfo.fansCount || 0}}</view>
+        <view class="stat-label">粉丝</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="card entry-card">
+    <view class="entry-item" bindtap="goFollow">
+      <view class="entry-title">我的关注</view>
+      <view class="entry-desc">关注的人</view>
+    </view>
+    <view class="entry-item" bindtap="goFans">
+      <view class="entry-title">我的粉丝</view>
+      <view class="entry-desc">粉丝列表</view>
+    </view>
+    <view class="entry-item" bindtap="goPoints">
+      <view class="entry-title">我的积分</view>
+      <view class="entry-desc">签到/消耗</view>
+    </view>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tabs">
+    <view
+      class="tab-item {{activeTab === 'home' ? 'active' : ''}}"
+      data-tab="home"
+      bindtap="switchTab"
+    >
+      主页
+    </view>
+    <view
+      class="tab-item {{activeTab === 'posts' ? 'active' : ''}}"
+      data-tab="posts"
+      bindtap="switchTab"
+    >
+      帖子
+    </view>
+    <view
+      class="tab-item {{activeTab === 'circle' ? 'active' : ''}}"
+      data-tab="circle"
+      bindtap="switchTab"
+    >
+      加入圈子
+    </view>
+  </view>
+
+  <!-- 主页内容 -->
+  <view wx:if="{{activeTab === 'home'}}" class="card info-card">
+    <view class="card-title">基本信息</view>
+
+    <view class="info-row">
+      <text class="info-label">性别：</text>
+      <text class="info-value">{{userInfo.gender || '保密'}}</text>
+    </view>
+
+    <view class="info-row">
+      <text class="info-label">IP属地：</text>
+      <text class="info-value">{{userInfo.ip || '未知'}}</text>
+    </view>
+
+    <view class="info-row">
+      <text class="info-label">个性签名：</text>
+      <text class="info-value">{{userInfo.signature || '这个人很懒，没留下什么'}}</text>
+    </view>
+
+    <view class="info-row">
+      <text class="info-label">经验等级：</text>
+      <text class="info-value level">{{userInfo.level || 'LV1'}}</text>
+    </view>
+  </view>
+
+  <!-- 帖子内容 -->
+  <view wx:elif="{{activeTab === 'posts'}}" class="card info-card">
+    <view class="empty">暂无帖子</view>
+  </view>
+
+  <!-- 圈子内容 -->
+  <view wx:else class="card info-card">
+    <view class="empty">暂无加入的圈子</view>
+  </view>
+
+  <!-- 标签 -->
+  <view class="card tag-card">
+    <view class="card-title">标签</view>
+    <view class="tag-list">
+      <view class="tag-item" wx:for="{{tags}}" wx:key="index">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <button class="logout-btn" bindtap="logout">退出登录</button>
+</view>

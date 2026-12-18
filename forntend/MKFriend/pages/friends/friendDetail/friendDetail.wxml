@@ -1,0 +1,94 @@
+<view class="page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="nav-back-icon">‹</text>
+    </view>
+    <text class="nav-title">朋友资料</text>
+  </view>
+
+  <!-- 顶部用户信息 -->
+  <view class="profile-header">
+    <image
+      class="avatar"
+      src="{{friendInfo.image || '/static/default-avatar.png'}}"
+      mode="aspectFill"
+    />
+
+    <view class="header-info">
+      <view class="name-row">
+        <text class="friend-name">{{friendInfo.remark || friendInfo.username || '未知用户'}}</text>
+        <!-- <text class="gender-icon">♂</text> -->
+        <text class="gender-icon female">♀</text>
+      </view>
+
+      <view class="info-line">
+        <text class="info-label">昵称：</text>
+        <text class="info-value">{{friendInfo.username || '暂无昵称'}}</text>
+      </view>
+
+    
+
+      <view class="info-line" >
+        <text class="info-label">地区：</text>
+        <text class="info-value">广东 广州</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 朋友资料 -->
+  <view class="card">
+    <view class="card-title-row" bindtap="goEditProfile">
+      <text class="card-title">朋友资料</text>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="info-row" wx:if="{{friendInfo.phone}}">
+      <text class="row-label">电话</text>
+      <text class="row-value">{{friendInfo.phone}}</text>
+    </view>
+
+
+    <view class="info-row" >
+      <text class="row-label">权限</text>
+      <text class="row-value"></text>
+    </view>
+  </view>
+
+  <!-- 朋友圈 -->
+  <view class="card moment-card" bindtap="goMoments">
+    <view class="moment-title-row">
+      <text class="card-title">朋友圈</text>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="moment-list" wx:if="{{momentList.length > 0}}">
+      <image
+        class="moment-img"
+        wx:for="{{momentList}}"
+        wx:key="id"
+        src="{{item.image}}"
+        mode="aspectFill"
+        data-index="{{index}}"
+        bindtap="previewMoment"
+      />
+    </view>
+
+    <view class="moment-empty" wx:else>
+      <text>暂无朋友圈</text>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="bottom-actions">
+    <view class="action-btn message-btn" bindtap="goChat">
+      <text class="action-icon">💬</text>
+      <text class="action-text" bindtap="goChat">发消息</text>
+    </view>
+
+    <view class="action-btn call-btn" bindtap="goVideoCall">
+      <text class="action-icon">🎥</text>
+      <text class="action-text">音视频通话</text>
+    </view>
+  </view>
+</view>

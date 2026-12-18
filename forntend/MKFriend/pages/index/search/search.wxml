@@ -1,0 +1,74 @@
+<view class="search-page">
+  <!-- 顶部搜索栏 -->
+  <view class="search-header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="search-header-inner" style="height: {{menuButtonHeight}}px;">
+      <view class="back-btn" bindtap="goBack">
+        <text class="back-icon">‹</text>
+      </view>
+  
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input  
+          class="search-input"
+          type="text"
+          placeholder="搜索帖子/用户/圈子"
+          placeholder-class="placeholder"
+          value="{{keyword}}"
+          focus="true"
+          bindfocus="onSearchFocus"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+          confirm-type="search"
+        />
+        <text
+          wx:if="{{keyword}}"
+          class="clear-btn"
+          bindtap="clearKeyword"
+        >×</text>
+      </view>
+
+      <view class="search-btn" bindtap="onSearchConfirm">
+        搜索
+      </view>
+    </view>
+  </view>
+
+  <!-- 未搜索时显示猜你想搜 -->
+  <view class="suggest-area" wx:if="{{!hasSearched}}">
+    <view class="suggest-title">
+      <text>猜你想搜</text>
+      <text class="more-icon">···</text>
+    </view>
+
+    <view class="suggest-grid">
+      <view
+        class="suggest-item"
+        wx:for="{{hotKeywords}}"
+        wx:key="index"
+        data-keyword="{{item}}"
+        bindtap="tapHotKeyword"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果区域 -->
+  <view class="result-area" wx:if="{{hasSearched}}">
+    <view class="result-tip">
+      搜索“{{keyword}}”的结果
+    </view>
+
+    <view class="empty" wx:if="{{resultList.length === 0}}">
+      暂无相关结果
+    </view>
+
+    <view
+      class="post-item"
+      wx:for="{{resultList}}"
+      wx:key="id"
+    >
+      {{item.title}}
+    </view>
+  </view>
+</view>

@@ -1,0 +1,184 @@
+<view class="container">
+  <!-- 顶部 tab -->
+  <view class="tab-wrap">
+    <view
+      class="tab-item {{activeTab === 'message' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="message"
+    >
+      消息
+    </view>
+    <view
+      class="tab-item {{activeTab === 'contact' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="contact"
+    >
+      联系人
+    </view>
+  </view>
+
+  <!-- 左右滑动区域 -->
+  <swiper
+    class="tab-swiper"
+    current="{{swiperCurrent}}"
+    bindchange="onSwiperChange"
+    duration="250"
+  >
+    <!-- 消息页面 -->
+    <swiper-item>
+      <scroll-view class="swiper-scroll" scroll-y>
+        <!-- 三个圆形入口 -->
+        <view class="entry-card">
+          <view class="entry-row">
+            <view class="entry-item" bindtap="goComment">
+              <view class="circle pink">💬</view>
+              <view class="entry-text">互动评论</view>
+              <view
+                class="badge"
+                wx:if="{{messageSummary.commentCount > 0}}"
+              >
+                {{messageSummary.commentCount > 99 ? '99+' : messageSummary.commentCount}}
+              </view>
+            </view>
+
+            <view class="entry-item" bindtap="goLike">
+              <view class="circle blue">👍</view>
+              <view class="entry-text">收到的赞</view>
+              <view
+                class="badge"
+                wx:if="{{messageSummary.likeCount > 0}}"
+              >
+                {{messageSummary.likeCount > 99 ? '99+' : messageSummary.likeCount}}
+              </view>
+            </view>
+
+            <view class="entry-item" bindtap="goFansDetail">
+              <view class="circle purple">👤</view>
+              <view class="entry-text">新增粉丝</view>
+              <view
+                class="badge"
+                wx:if="{{messageSummary.followerCount > 0}}"
+              >
+                {{messageSummary.followerCount > 99 ? '99+' : messageSummary.followerCount}}
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 消息列表 -->
+        <view class="list-card">
+          <view class="list-item" bindtap="goSystem">
+            <view class="item-icon purple">🔔</view>
+            <view class="item-info">
+              <view class="item-title">系统通知</view>
+              <view class="item-desc">暂无系统通知</view>
+            </view>
+            <view class="right-box">
+              <view
+                class="badge list-badge"
+                wx:if="{{messageSummary.friendApplyCount > 0}}"
+              >
+                {{messageSummary.friendApplyCount > 99 ? '99+' : messageSummary.friendApplyCount}}
+              </view>
+              <view class="arrow">›</view>
+            </view>
+          </view>
+
+          <view class="list-item" bindtap="goFriendApply">
+            <view class="item-icon orange">➕</view>
+            <view class="item-info">
+              <view class="item-title">新的朋友</view>
+              <view class="item-desc">暂无新朋友申请</view>
+            </view>
+            <view class="right-box">
+              <view
+                class="badge list-badge"
+                wx:if="{{messageSummary.friendApplyCount > 0}}"
+              >
+                {{messageSummary.friendApplyCount > 99 ? '99+' : messageSummary.friendApplyCount}}
+              </view>
+              <view class="arrow">›</view>
+            </view>
+          </view>
+
+          <view class="list-item last" bindtap="goPrivateMsg">
+            <view class="item-icon purple">✉️</view>
+            <view class="item-info">
+              <view class="item-title">私信列表</view>
+              <view class="item-desc">暂无新私信</view>
+            </view>
+            <view class="right-box">
+              <view
+                class="badge list-badge"
+                wx:if="{{messageSummary.messageCount > 0}}"
+              >
+                {{messageSummary.messageCount > 99 ? '99+' : messageSummary.messageCount}}
+              </view>
+              <view class="arrow">›</view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </swiper-item>
+
+    <!-- 联系人页面 -->
+    <swiper-item>
+      <scroll-view class="swiper-scroll" scroll-y>
+        <!-- 搜索框 -->
+        <view class="search-card">
+          <view class="search-box">
+            <text class="search-icon">🔍</text>
+            <input
+              class="search-input"
+              placeholder="搜索联系人"
+              placeholder-class="search-placeholder"
+              value="{{keyword}}"
+              bindinput="onSearchInput"
+            />
+          </view>
+        </view>
+
+        <!-- 联系人列表 -->
+        <view class="contact-card">
+          <view class="contact-header">
+            <text class="contact-title">联系人</text>
+            <text class="contact-count">{{contactList.length}} 位</text>
+          </view>
+
+          <view
+            class="contact-item"
+            wx:for="{{contactList}}"
+            wx:key="friendId"
+            bindtap="goChat"
+            data-friend-id="{{item.friendId}}"
+            data-name="{{item.username}}"
+            data-avatar="{{item.image}}"
+          >
+            <image
+              class="contact-avatar"
+              src="{{item.image}}"
+              mode="aspectFill"
+            />
+
+            <view class="contact-info">
+              <view class="contact-name">
+                {{item.remark || item.username}}
+              </view>
+              <view class="contact-desc">
+                {{item.phone || '暂无手机号'}}
+              </view>
+            </view>
+
+            <view class="contact-arrow">›</view>
+          </view>
+
+          <!-- 空状态 -->
+          <view class="empty-box" wx:if="{{contactList.length === 0}}">
+            <view class="empty-icon">👥</view>
+            <view class="empty-text">暂无联系人</view>
+          </view>
+        </view>
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+</view>

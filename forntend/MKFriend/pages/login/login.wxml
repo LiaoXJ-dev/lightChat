@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="login-card">
+    <!-- 返回按钮 -->
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="card-title">请输入</view>  
+    <view class="form-item">
+      <input placeholder="请输入手机号" value="{{form.phone}}" bindinput="onInput" data-key="phone" type="number" />
+    </view>
+    <view class="form-item">
+      <input placeholder="请输入密码" value="{{form.password}}" bindinput="onInput" data-key="password" password />
+    </view>
+
+    <button class="submit-btn" bindtap="onLogin">登录</button>
+
+    <view class="row">
+      <view class="tip" bindtap="goRegist">没有账号？去注册</view>
+      <view class="tip" bindtap="forgetPwd">忘记密码</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+<view class="tabbar">
+  <view class="tab-item" wx:for="{{tabList}}" wx:key="index" bindtap="onTap" data-index="{{index}}">
+    <!-- 中间加号按钮 -->
+    <view wx:if="{{item.isAdd}}" class="add-btn">+</view>
+    <view wx:else class="tab-text {{selected === index ? 'active' : ''}}">
+      {{item.text}}
+    </view>
+  </view>
+</view>

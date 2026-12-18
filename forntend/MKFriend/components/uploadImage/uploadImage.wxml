@@ -1,0 +1,30 @@
+<view class="upload-image">
+  <!-- 已上传或已选择图片 -->
+  <view wx:if="{{imageUrl}}" class="upload-preview">
+    <image
+      class="upload-preview-img"
+      src="{{imageUrl}}"
+      mode="aspectFill"
+      bindtap="previewImage"
+    />
+
+    <view class="upload-mask" bindtap="chooseImage">
+      <text class="upload-mask-text">重新上传</text>
+    </view>
+
+    <view class="upload-delete" catchtap="removeImage">
+      <text>×</text>
+    </view>
+  </view>
+
+  <!-- 未上传图片 -->
+  <view wx:else class="upload-box" bindtap="chooseImage">
+    <view class="upload-icon">+</view>
+    <text class="upload-text">{{ placeholder }}</text>
+  </view>
+
+  <!-- 上传中提示 -->
+  <view wx:if="{{uploading}}" class="uploading-tip">
+    上传中...
+  </view>
+</view>

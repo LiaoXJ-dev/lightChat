@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "upload-image": "/components/uploadImage/uploadImage"
+  }
+}
